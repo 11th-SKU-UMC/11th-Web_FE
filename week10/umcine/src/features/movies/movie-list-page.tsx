@@ -71,7 +71,7 @@ export function MovieListPage() {
   return (
     <div className="mx-auto max-w-[1040px] px-10 pt-8 pb-[60px]">
       <div className="mb-5 flex items-center justify-between">
-        <h1 className="text-[22px] font-bold">영화 목록</h1>
+        <h1 className="text-[22px] font-bold">지금 인기 있는 영화</h1>
 
         <div className="flex gap-2">
           <button
