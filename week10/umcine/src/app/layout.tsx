@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "../components/layout/header";
 import { TmdbAttribution } from "../components/tmdb-attribution";
 import { Providers } from "./providers";
@@ -23,6 +24,7 @@ export default function RootLayout({
           {children}
           <TmdbAttribution />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
