@@ -189,7 +189,7 @@ export function SignupPage() {
               className={INPUT_CLASS}
             />
             <p className="mt-1.5 text-xs text-gray-400">
-              영문 대소문자, 숫자, 특수문자를 모두 포함해 8자 이상 입력해 주세요
+              영문 대소문자, 숫자, 특수문자(!@#$%^&*)를 모두 포함해 8자 이상 입력해 주세요
             </p>
             {showPasswordError && <p className={ERROR_CLASS}>비밀번호를 다시 한 번 확인해주세요.</p>}
           </div>

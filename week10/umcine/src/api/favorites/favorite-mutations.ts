@@ -1,12 +1,14 @@
 import { mutationOptions, type QueryClient } from "@tanstack/react-query";
 import { addFavorite, removeFavorite, type FavoriteStatus } from "./favorites";
 import { getApiErrorMessage } from "../../utils/get-api-error-message";
+
 export const favoriteMutations = {
   add: (queryClient: QueryClient) =>
     mutationOptions({
       mutationKey: ["favorites", "add"],
       mutationFn: addFavorite,
       onSuccess: async (_data, movieId) => {
+        await queryClient.cancelQueries({ queryKey: ["favorites", movieId], exact: true });
         queryClient.setQueryData<FavoriteStatus>(["favorites", movieId], { isFavorite: true });
         await queryClient.invalidateQueries({ queryKey: ["favorites"], exact: true });
       },
@@ -20,6 +22,7 @@ export const favoriteMutations = {
       mutationKey: ["favorites", "remove"],
       mutationFn: removeFavorite,
       onSuccess: async (_data, movieId) => {
+        await queryClient.cancelQueries({ queryKey: ["favorites", movieId], exact: true });
         queryClient.setQueryData<FavoriteStatus>(["favorites", movieId], { isFavorite: false });
         await queryClient.invalidateQueries({ queryKey: ["favorites"], exact: true });
       },

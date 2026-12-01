@@ -82,6 +82,10 @@ export function SearchPage({ query, page = 1 }: SearchPageProps) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextQuery = searchText.trim();
+    if (nextQuery === normalizedQuery && page === 1) {
+      searchQuery.refetch();
+      return;
+    }
     router.push(
       nextQuery ? `/search?query=${encodeURIComponent(nextQuery)}` : "/search",
     );

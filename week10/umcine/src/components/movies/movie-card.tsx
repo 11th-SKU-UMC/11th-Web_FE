@@ -19,7 +19,11 @@ export default function MovieCard({
   return (
     <article className="min-w-0">
       <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
-        <Link href={`/movies/${movie.id}`} className="relative block h-full w-full">
+        <Link
+          href={`/movies/${movie.id}`}
+          aria-label={`${movie.title} 상세 보기`}
+          className="relative block h-full w-full"
+        >
           {movie.posterUrl ? (
             <Image
               src={movie.posterUrl}
