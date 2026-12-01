@@ -103,7 +103,6 @@ export function SignupPage() {
         [key]: { ...prev[key], isAvailable: false },
       }));
       alert(getApiErrorMessage(error, "중복 확인에 실패했어요. 다시 시도해 주세요."));
-      alert("중복 확인에 실패했어요. 다시 시도해 주세요.");
     } finally {
       setDuplicateCheck((prev) => ({
         ...prev,

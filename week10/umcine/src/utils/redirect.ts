@@ -13,6 +13,8 @@ export function getSafeRedirectPath(value: string | null | undefined): string {
   }
 
   if (url.origin !== PLACEHOLDER_ORIGIN) return "/";
+  // "/x/..//evil.com"처럼 정규화 후 "//"로 시작하면 다른 사이트 주소로 해석되므로 거부
+  if (url.pathname.startsWith("//") || url.pathname.startsWith("/\\")) return "/";
   if (AUTH_PAGES.includes(url.pathname)) return "/";
 
   return `${url.pathname}${url.search}${url.hash}`;

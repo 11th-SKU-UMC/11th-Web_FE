@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "../../utils/cn";
 import { getMe } from "../../api/members/me";
 import { useAuthStore } from "../../stores/auth-store";
 import { useIsClient } from "../../hooks/use-is-client";
-import { getLoginPath } from "../../utils/redirect";
+import { getCurrentPath, getLoginPath } from "../../utils/redirect";
 
 const navItem = "text-[0.8rem] text-[#333]";
 const navActive = "font-bold text-black underline decoration-2 underline-offset-8";
@@ -24,6 +24,7 @@ export function Header() {
     retry: false,
   });
   const pathname = usePathname();
+  const router = useRouter();
   const isMovies = pathname === "/" || pathname.startsWith("/movies");
   const isSearch = pathname.startsWith("/search");
 
@@ -66,6 +67,11 @@ export function Header() {
           {!accessToken ? (
             <Link
               href={getLoginPath(pathname)}
+              onClick={(event) => {
+                // 클릭 시점의 쿼리(?query=...&page=...)까지 담아서 이동
+                event.preventDefault();
+                router.push(getLoginPath(getCurrentPath()));
+              }}
               className="inline-flex h-8 cursor-pointer items-center rounded-md bg-[#3461ff] px-3 text-[0.75rem] font-semibold text-white sm:px-4"
             >
               로그인
