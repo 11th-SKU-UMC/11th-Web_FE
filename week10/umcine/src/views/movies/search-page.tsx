@@ -82,7 +82,7 @@ export function SearchPage({ query, page = 1 }: SearchPageProps) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextQuery = searchText.trim();
-    if (nextQuery === normalizedQuery && page === 1) {
+    if (nextQuery && nextQuery === normalizedQuery && page === 1) {
       searchQuery.refetch();
       return;
     }
