@@ -1,5 +1,6 @@
 import { useAuthStore } from "../stores/auth-store";
 import { apiClient } from "./api-client";
+import { markSessionExpired } from "../utils/session";
 
 export const authApi = apiClient.extend({
   hooks: {
@@ -17,7 +18,9 @@ export const authApi = apiClient.extend({
 
         const { accessToken, setAccessToken } = useAuthStore.getState();
         // 이 요청에 실었던 토큰이 지금 토큰과 같을 때만 로그아웃
-        if (request.headers.get("Authorization") === `Bearer ${accessToken}`) {
+        if (accessToken && request.headers.get("Authorization") === `Bearer ${accessToken}`) {
+          // 어느 세션이 끝났는지 기록한 다음 토큰을 지움
+          markSessionExpired(accessToken);
           setAccessToken(null);
         }
       },

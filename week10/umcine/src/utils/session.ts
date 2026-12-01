@@ -6,6 +6,20 @@ export interface SessionSnapshot {
   accessToken: string | null;
 }
 
+// 가장 최근에 401로 끝난 세션의 토큰 (새로 로그인하면 비움)
+let expiredAccessToken: string | null = null;
+
+useAuthStore.subscribe((state) => {
+  if (state.accessToken !== null) {
+    expiredAccessToken = null;
+  }
+});
+
+// auth-api가 401로 토큰을 지우기 직전에 호출
+export function markSessionExpired(accessToken: string): void {
+  expiredAccessToken = accessToken;
+}
+
 // 요청을 보내는 시점의 세션을 기억해 둠 (mutation의 onMutate에서 사용)
 export function captureSession(): SessionSnapshot {
   return { accessToken: useAuthStore.getState().accessToken };
@@ -16,18 +30,17 @@ export function isSameSession(session: SessionSnapshot | undefined): boolean {
   return session !== undefined && session.accessToken === useAuthStore.getState().accessToken;
 }
 
-// 이 요청이 401을 받아서 세션이 끝난 경우인지 확인
-// (auth-api가 요청에 실었던 토큰이 지금 토큰과 같을 때만 지우므로, 지금 토큰이 비어 있으면 이 세션이 끝난 것)
+// 이 요청을 보낸 세션이 바로 401로 끝난 세션인지 확인 (이전 계정의 늦은 응답은 제외)
 function isSessionEndedByThisRequest(error: unknown, session: SessionSnapshot | undefined): boolean {
   return (
     isHTTPError(error) &&
     error.response.status === 401 &&
     session?.accessToken != null &&
-    useAuthStore.getState().accessToken === null
+    session.accessToken === expiredAccessToken
   );
 }
 
-// 실패 알림: 이 요청 때문에 세션이 끝났으면 만료 안내, 같은 세션이면 BE 메시지, 다른 계정의 요청이면 표시하지 않음
+// 실패 알림: 이 요청의 세션이 401로 끝났으면 만료 안내, 같은 세션이면 BE 메시지, 다른 계정의 요청이면 표시하지 않음
 export function alertMutationError(
   error: unknown,
   session: SessionSnapshot | undefined,
