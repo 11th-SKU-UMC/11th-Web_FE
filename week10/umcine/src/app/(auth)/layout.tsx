@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "../../stores/auth-store";
 import { useIsClient } from "../../hooks/use-is-client";
+import { getCurrentPath, getLoginPath } from "../../utils/redirect";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     if (isClient && !accessToken) {
-      router.replace("/login");
+      router.replace(getLoginPath(getCurrentPath()));
     }
   }, [isClient, accessToken, router]);
 

@@ -25,6 +25,8 @@ import {
   getTmdbPosterUrl,
 } from "../../utils/movies/tmdb-image";
 import Image from "next/image";
+import { getLoginPath } from "../../utils/redirect";
+
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -46,13 +48,15 @@ function MovieDetail({ movie }: { movie: TmdbMovieDetail }) {
   const favoriteStatusQuery = useFavoriteStatusQuery(movie.id);
   const addFavoriteMutation = useAddFavoriteMutation();
   const removeFavoriteMutation = useRemoveFavoriteMutation();
-  const isFavorite = favoriteStatusQuery.data?.isFavorite ?? false;
+  // 로그아웃 상태에서는 이전 사용자의 즐겨찾기 상태를 보여주지 않음
+  const isFavorite = isLoggedIn && (favoriteStatusQuery.data?.isFavorite ?? false);
+  const loginPath = getLoginPath(`/movies/${movie.id}`);
   const isFavoritePending =
     addFavoriteMutation.isPending || removeFavoriteMutation.isPending;
   const isFavoriteReady = favoriteStatusQuery.isSuccess;
   const handleToggleFavorite = () => {
     if (!isLoggedIn) {
-      router.push("/login");
+      router.push(loginPath);
       return;
     }
     if (!isFavoriteReady || isFavoritePending) return;
@@ -212,7 +216,7 @@ function MovieDetail({ movie }: { movie: TmdbMovieDetail }) {
 
           {!isLoggedIn ? (
             <p className="mt-3 text-[0.75rem] text-[#6b7280]">
-              <Link href="/login" className="font-bold text-[#3461ff]">
+              <Link href={loginPath} className="font-bold text-[#3461ff]">
                 로그인
               </Link>
               하면 평점을 남길 수 있어요.
@@ -234,12 +238,17 @@ function MovieDetail({ movie }: { movie: TmdbMovieDetail }) {
                   </button>
                 </p>
               )}
-              <div className="mt-3 flex gap-1.5">
+              <div
+                role="group"
+                aria-label={score > 0 ? `별점 선택, 현재 ${score}점` : "별점 선택, 아직 선택하지 않음"}
+                className="mt-3 flex gap-1.5"
+              >
                 {STARS.map((star) => (
                   <button
                     key={star}
                     type="button"
                     aria-label={`${star}점`}
+                    aria-pressed={star === score}
                     disabled={isRatingPending}
                     onClick={() => setDraftScore(star)}
                     className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e5e7eb] bg-white disabled:cursor-not-allowed"

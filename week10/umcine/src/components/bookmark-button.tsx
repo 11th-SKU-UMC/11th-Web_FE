@@ -6,7 +6,7 @@ interface BookmarkButtonProps {
 }
 
 export function BookmarkButton({ movieId }: BookmarkButtonProps) {
-  const { favoriteMovieIds, toggleFavorite, isPending } = useFavoriteToggle();
+  const { favoriteMovieIds, toggleFavorite, isPending, isError } = useFavoriteToggle();
   const isBookmarked = favoriteMovieIds.includes(movieId);
 
   return (
@@ -29,7 +29,7 @@ export function BookmarkButton({ movieId }: BookmarkButtonProps) {
         alt=""
         className={cn("h-3 w-3", isBookmarked && "brightness-0 invert")}
       />
-      {isBookmarked ? "북마크 해제" : "북마크 추가"}
+      {isError ? "즐겨찾기 다시 불러오기" : isBookmarked ? "북마크 해제" : "북마크 추가"}
     </button>
   );
 }

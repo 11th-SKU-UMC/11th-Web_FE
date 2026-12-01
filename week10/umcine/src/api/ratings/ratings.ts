@@ -45,12 +45,13 @@ export async function getMemberRatings(memberId: number, page = 0): Promise<Rati
 
 export async function getAllMemberRatings(memberId: number): Promise<RatingPage> {
   const firstPage = await getMemberRatings(memberId, 0);
-  const content = [...firstPage.content];
+  const restPageCount = Math.max(firstPage.totalPages - 1, 0);
 
-  for (let page = 1; page < firstPage.totalPages; page += 1) {
-    const nextPage = await getMemberRatings(memberId, page);
-    content.push(...nextPage.content);
-  }
+  // 두 번째 페이지부터는 동시에 요청
+  const restPages = await Promise.all(
+    Array.from({ length: restPageCount }, (_, index) => getMemberRatings(memberId, index + 1)),
+  );
+  const content = [...firstPage.content, ...restPages.flatMap((ratingPage) => ratingPage.content)];
 
   return { ...firstPage, content, hasNext: false };
 }

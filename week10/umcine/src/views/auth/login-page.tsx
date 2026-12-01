@@ -10,9 +10,13 @@ const FIELD_CLASS =
 const INPUT_CLASS = "w-full bg-transparent text-sm outline-none placeholder:text-gray-400";
 const LABEL_CLASS = "mb-1.5 block text-sm font-semibold";
 
-export function LoginPage() {
+interface LoginPageProps {
+  redirectTo: string;
+}
+
+export function LoginPage({ redirectTo }: LoginPageProps) {
   const [form, setForm] = useState({ email: "", password: "" });
-  const loginMutation = useLoginMutation();
+  const loginMutation = useLoginMutation(redirectTo);
   const canSubmit = EMAIL_REGEX.test(form.email.trim()) && form.password.length > 0;
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {

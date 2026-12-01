@@ -4,6 +4,7 @@ import { checkEmailDuplicate } from "../../api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "../../api/members/check-nickname-duplicate";
 import Link from "next/link";
 import { useSignupMutation } from "../../hooks/use-signup-mutation";
+import { getApiErrorMessage } from "../../utils/get-api-error-message";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_REGEX =
@@ -96,11 +97,12 @@ export function SignupPage() {
         [key]: { ...prev[key], isAvailable },
       }));
       alert(isAvailable ? `사용할 수 있는 ${label}이에요.` : `이미 사용 중인 ${label}이에요.`);
-    } catch {
+    } catch (error) {
       setDuplicateCheck((prev) => ({
         ...prev,
         [key]: { ...prev[key], isAvailable: false },
       }));
+      alert(getApiErrorMessage(error, "중복 확인에 실패했어요. 다시 시도해 주세요."));
       alert("중복 확인에 실패했어요. 다시 시도해 주세요.");
     } finally {
       setDuplicateCheck((prev) => ({

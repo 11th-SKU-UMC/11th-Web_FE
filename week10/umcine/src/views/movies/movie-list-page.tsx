@@ -28,7 +28,13 @@ export function MovieListPage({ page = 1 }: { page?: number }) {
   const router = useRouter();
   const isClient = useIsClient();
 
-  const { favoriteMovieIds, toggleFavorite } = useFavoriteToggle();
+  const {
+    favoriteMovieIds,
+    toggleFavorite,
+    isPending: isFavoritePending,
+    isError: isFavoriteError,
+    retry: retryFavorites,
+  } = useFavoriteToggle();
   const [selectedSize, setSelectedSize] = useState<CardSize | null>(null);
   const cardSize: CardSize = selectedSize ?? (isClient ? readCardSize() : "small");
 
@@ -102,10 +108,23 @@ export function MovieListPage({ page = 1 }: { page?: number }) {
         </p>
       ) : (
         <>
+          {isFavoriteError && (
+            <p className="mb-4 text-[0.75rem] text-[#ef4444]">
+              즐겨찾기 정보를 불러오지 못했어요.{" "}
+              <button
+                type="button"
+                onClick={retryFavorites}
+                className="cursor-pointer font-bold underline"
+              >
+                다시 시도
+              </button>
+            </p>
+          )}
           <MovieGrid
             movies={movieCardItems}
             cardSize={cardSize}
             onToggleBookmark={toggleFavorite}
+            isBookmarkDisabled={isFavoritePending}
           />
           <Pagination
             currentPage={page}

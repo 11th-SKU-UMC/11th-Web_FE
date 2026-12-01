@@ -8,7 +8,7 @@ export const favoriteMutations = {
       mutationKey: ["favorites", "add"],
       mutationFn: addFavorite,
       onSuccess: async (_data, movieId) => {
-        await queryClient.cancelQueries({ queryKey: ["favorites", movieId], exact: true });
+        await queryClient.cancelQueries({ queryKey: ["favorites", movieId]});
         queryClient.setQueryData<FavoriteStatus>(["favorites", movieId], { isFavorite: true });
         await queryClient.invalidateQueries({ queryKey: ["favorites"], exact: true });
       },
@@ -22,7 +22,7 @@ export const favoriteMutations = {
       mutationKey: ["favorites", "remove"],
       mutationFn: removeFavorite,
       onSuccess: async (_data, movieId) => {
-        await queryClient.cancelQueries({ queryKey: ["favorites", movieId], exact: true });
+        await queryClient.cancelQueries({ queryKey: ["favorites", movieId]});
         queryClient.setQueryData<FavoriteStatus>(["favorites", movieId], { isFavorite: false });
         await queryClient.invalidateQueries({ queryKey: ["favorites"], exact: true });
       },

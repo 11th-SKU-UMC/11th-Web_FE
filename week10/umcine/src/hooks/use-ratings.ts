@@ -8,13 +8,21 @@ export function useMyRatingQuery(movieId: number) {
   const meQuery = useMeQuery();
   const memberId = meQuery.data?.memberId;
 
-  return useQuery({
+  const ratingQuery = useQuery({
     queryKey: ["ratings", "member", memberId],
-        queryFn: () => getAllMemberRatings(memberId as number),
+    queryFn: () => getAllMemberRatings(memberId as number),
     enabled: memberId !== undefined,
     select: (ratingPage) =>
       ratingPage.content.find((rating) => rating.movieId === movieId) ?? null,
   });
+
+  // 회원 조회가 실패하면 평점 조회는 시작도 못 하므로, 그 오류와 재시도도 함께 전달
+  return {
+    data: ratingQuery.data,
+    isSuccess: ratingQuery.isSuccess,
+    isError: meQuery.isError || ratingQuery.isError,
+    refetch: () => (meQuery.isError ? meQuery.refetch() : ratingQuery.refetch()),
+  };
 }
 
 export function useCreateRatingMutation() {

@@ -134,6 +134,16 @@ export function SearchPage({ query, page = 1 }: SearchPageProps) {
         <p className="border-t border-[#e5e7eb] py-16 text-center text-[0.85rem] text-[#ef4444]">
           검색 결과를 불러오지 못했어요.
         </p>
+      ) : totalResults > 0 && page > totalPages ? (
+        <div className="border-t border-[#e5e7eb] py-16 text-center text-[0.85rem] text-[#9ca3af]">
+          <p>요청한 페이지가 범위를 벗어났어요.</p>
+          <Link
+            href={`/search?query=${encodeURIComponent(normalizedQuery)}`}
+            className="mt-3 inline-block text-[0.75rem] font-bold text-[#3461ff]"
+          >
+            첫 페이지로 이동
+          </Link>
+        </div>
       ) : movies.length === 0 ? (
         <p className="border-t border-[#e5e7eb] py-16 text-center text-[0.85rem] text-[#9ca3af]">
           검색 결과가 없어요.

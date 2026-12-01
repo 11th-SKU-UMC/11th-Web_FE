@@ -6,6 +6,7 @@ interface MovieGridProps {
   movies: MovieCardItem[];
   cardSize: "small" | "large";
   onToggleBookmark: (movieId: number) => void;
+  isBookmarkDisabled: boolean;
 }
 
 const FIRST_ROW_COUNT = { small: 5, large: 3 };
@@ -18,6 +19,7 @@ export default function MovieGrid({
   movies,
   cardSize,
   onToggleBookmark,
+  isBookmarkDisabled,
 }: MovieGridProps) {
   return (
     <div
@@ -35,6 +37,7 @@ export default function MovieGrid({
           imageSizes={IMAGE_SIZES[cardSize]}
           isAboveFold={index < FIRST_ROW_COUNT[cardSize]}
           onToggleBookmark={onToggleBookmark}
+          isBookmarkDisabled={isBookmarkDisabled}
         />
       ))}
     </div>

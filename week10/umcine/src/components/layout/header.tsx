@@ -7,6 +7,7 @@ import { cn } from "../../utils/cn";
 import { getMe } from "../../api/members/me";
 import { useAuthStore } from "../../stores/auth-store";
 import { useIsClient } from "../../hooks/use-is-client";
+import { getLoginPath } from "../../utils/redirect";
 
 const navItem = "text-[0.8rem] text-[#333]";
 const navActive = "font-bold text-black underline decoration-2 underline-offset-8";
@@ -64,7 +65,7 @@ export function Header() {
           </Link>
           {!accessToken ? (
             <Link
-              href="/login"
+              href={getLoginPath(pathname)}
               className="inline-flex h-8 cursor-pointer items-center rounded-md bg-[#3461ff] px-3 text-[0.75rem] font-semibold text-white sm:px-4"
             >
               로그인

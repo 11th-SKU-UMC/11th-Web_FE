@@ -8,6 +8,7 @@ interface MovieCardProps {
   imageSizes: string;
   isAboveFold: boolean;
   onToggleBookmark: (movieId: number) => void;
+  isBookmarkDisabled: boolean;
 }
 
 export default function MovieCard({
@@ -15,6 +16,7 @@ export default function MovieCard({
   imageSizes,
   isAboveFold,
   onToggleBookmark,
+  isBookmarkDisabled,
 }: MovieCardProps) {
   return (
     <article className="min-w-0">
@@ -42,9 +44,10 @@ export default function MovieCard({
         <button
           type="button"
           onClick={() => onToggleBookmark(movie.id)}
+          disabled={isBookmarkDisabled}
           aria-label={movie.isBookmarked ? "북마크 해제" : "북마크 추가"}
           className={cn(
-            "absolute right-2 top-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border",
+            "absolute right-2 top-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border disabled:cursor-not-allowed disabled:opacity-60",
             movie.isBookmarked
               ? "border-[#3461ff] bg-[#3461ff]"
               : "border-white/80 bg-black/70",
