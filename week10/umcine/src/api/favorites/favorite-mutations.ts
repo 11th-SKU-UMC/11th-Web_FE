@@ -1,7 +1,11 @@
 import { mutationOptions, type QueryClient } from "@tanstack/react-query";
 import { addFavorite, removeFavorite, type FavoriteStatus } from "./favorites";
-import { getApiErrorMessage } from "../../utils/get-api-error-message";
-import { captureSession, isSameSession, type SessionSnapshot } from "../../utils/session";
+import {
+  alertMutationError,
+  captureSession,
+  isSameSession,
+  type SessionSnapshot,
+} from "../../utils/session";
 
 async function applyFavoriteStatus(
   queryClient: QueryClient,
@@ -29,8 +33,7 @@ export const favoriteMutations = {
       onSuccess: (_data, movieId, session) =>
         applyFavoriteStatus(queryClient, movieId, true, session),
       onError: (error, _movieId, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "즐겨찾기 등록에 실패했어요."));
+        alertMutationError(error, session, "즐겨찾기 등록에 실패했어요.");
       },
     }),
 
@@ -42,8 +45,7 @@ export const favoriteMutations = {
       onSuccess: (_data, movieId, session) =>
         applyFavoriteStatus(queryClient, movieId, false, session),
       onError: (error, _movieId, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "즐겨찾기 해제에 실패했어요."));
+        alertMutationError(error, session, "즐겨찾기 해제에 실패했어요.");
       },
     }),
 };

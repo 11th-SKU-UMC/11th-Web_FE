@@ -1,8 +1,7 @@
 import { mutationOptions, type QueryClient } from "@tanstack/react-query";
 import type { MemberInfo } from "./me";
 import { updateMe } from "./update-me";
-import { getApiErrorMessage } from "../../utils/get-api-error-message";
-import { captureSession, isSameSession } from "../../utils/session";
+import { alertMutationError, captureSession, isSameSession } from "../../utils/session";
 
 export const memberMutations = {
   updateMe: (queryClient: QueryClient) =>
@@ -24,8 +23,7 @@ export const memberMutations = {
         alert("내 정보 수정에 성공했어요.");
       },
       onError: (error, _variables, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "내 정보 수정에 실패했어요. 다시 시도해 주세요."));
+        alertMutationError(error, session, "내 정보 수정에 실패했어요. 다시 시도해 주세요.");
       },
     }),
 };

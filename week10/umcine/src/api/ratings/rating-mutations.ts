@@ -6,8 +6,7 @@ import {
   type Rating,
   type RatingPage,
 } from "./ratings";
-import { getApiErrorMessage } from "../../utils/get-api-error-message";
-import { captureSession, isSameSession } from "../../utils/session";
+import { alertMutationError, captureSession, isSameSession } from "../../utils/session";
 
 // 저장 응답으로 내 평점 캐시를 먼저 고쳐 둠 (재조회가 실패해도 화면과 서버가 어긋나지 않게)
 function updateCachedRatings(queryClient: QueryClient, update: (ratings: Rating[]) => Rating[]) {
@@ -40,8 +39,7 @@ export const ratingMutations = {
         alert("평점을 등록했어요.");
       },
       onError: (error, _variables, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "평점 등록에 실패했어요."));
+        alertMutationError(error, session, "평점 등록에 실패했어요.");
       },
     }),
 
@@ -61,8 +59,7 @@ export const ratingMutations = {
         alert("평점을 수정했어요.");
       },
       onError: (error, _variables, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "평점 수정에 실패했어요."));
+        alertMutationError(error, session, "평점 수정에 실패했어요.");
       },
     }),
 
@@ -81,8 +78,7 @@ export const ratingMutations = {
         alert("평점을 삭제했어요.");
       },
       onError: (error, _variables, session) => {
-        if (!isSameSession(session)) return;
-        alert(getApiErrorMessage(error, "평점 삭제에 실패했어요."));
+        alertMutationError(error, session, "평점 삭제에 실패했어요.");
       },
     }),
 };
