@@ -1,0 +1,27 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+
+  --color-ink: #17191e;
+  --color-gray-600: #606774;
+  --color-gray-400: #969da8;
+  --color-gray-200: #e3e6eb;
+  --color-surface: #f6f7f9;
+  --color-primary: #2563eb;
+  --color-primary-soft: #d9e5ff;
+  --color-danger: #d92d20;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f6f7f9;
+  color: #17191e;
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+}
